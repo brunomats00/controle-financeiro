@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Controle financeiro</title>
+<meta name="claude:search" content="Controle financeiro pessoal em português. Permite cadastrar receitas, despesas, categorias e metas de economia e ver um gráfico dos gastos do mês. Visual de livro-caixa, com acesso por perfil salvo no navegador.">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="login"><section>
+<h1>Controle financeiro</h1>
+<p class="mut">Entre no seu perfil ou crie um novo. Ele fica salvo só neste navegador, então não use uma senha de banco ou e-mail.</p>
+<form id="fl"><input id="user" placeholder="E-mail ou nome de usuário" required><input id="pass" type="password" placeholder="Senha (mín. 6)" minlength="6" required>
+<button class="p" value="in">Entrar</button><button value="new">Criar perfil</button></form>
+<div id="social" hidden><button type="button" id="google">Entrar com Google</button> <button type="button" id="github">Entrar com GitHub</button></div>
+<p id="msg" class="neg" role="alert"></p></section></main>
+
+<main id="app" hidden>
+<div class="row"><h1>Controle financeiro</h1><span><input type="month" id="mes" aria-label="Mês"> <button id="sair">Sair</button></span></div>
+<section><small>Saldo do mês</small><div class="saldo" id="saldo"></div><div id="totais"></div></section>
+<section><h2>Novo lançamento</h2><form id="ft">
+<select id="tipo" aria-label="Tipo"><option value="d">Despesa</option><option value="r">Receita</option></select>
+<input id="desc" placeholder="Descrição" required><input id="valor" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required>
+<input id="data" type="date" required aria-label="Data"><select id="cat" aria-label="Categoria"></select><button class="p">Adicionar</button></form></section>
+<section><h2>Receitas e despesas</h2><div id="meses" class="meses"></div><small><span style="color:var(--ac)">■</span> Receitas <span style="color:var(--ac2)">■</span> Despesas</small></section>
+<section><h2>Categorias de despesas</h2><div id="graf"></div></section>
+<section><h2>Transações do mês</h2><div id="lista"></div></section>
+<section><h2>Metas de economia</h2><div id="metas"></div><form id="fm"><input id="mn" placeholder="Nome da meta" required><input id="ma" type="number" min="1" step="0.01" placeholder="Objetivo (R$)" required><button class="p">Criar meta</button></form></section>
+<section><h2>Categorias</h2><div id="cats"></div><form id="fc"><input id="cn" placeholder="Nova categoria" required><button class="p">Adicionar</button></form></section>
+</main>
+<script src="script.js"></script></body></html>
